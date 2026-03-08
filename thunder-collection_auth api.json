@@ -1,0 +1,110 @@
+{
+    "clientName": "Thunder Client",
+    "collectionName": "auth api",
+    "collectionId": "cf6dd230-f178-46cc-b41a-ec79ce482fe3",
+    "dateExported": "2024-11-29T11:25:57.023Z",
+    "version": "1.2",
+    "folders": [],
+    "requests": [
+        {
+            "_id": "b29f71d8-b5bd-4c2a-810c-90a907b35140",
+            "colId": "cf6dd230-f178-46cc-b41a-ec79ce482fe3",
+            "containerId": "",
+            "name": "register",
+            "url": "http://127.0.0.1:8000/api/register?name=elia&email=elia@gmail.com&phone_number=1234567&password=12345678&password_confirmation=12345678",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2024-11-27T17:26:58.590Z",
+            "modified": "2024-11-29T11:07:42.476Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "name",
+                    "value": "elia",
+                    "isPath": false
+                },
+                {
+                    "name": "email",
+                    "value": "elia@gmail.com",
+                    "isPath": false
+                },
+                {
+                    "name": "phone_number",
+                    "value": "1234567",
+                    "isPath": false
+                },
+                {
+                    "name": "password",
+                    "value": "12345678",
+                    "isPath": false
+                },
+                {
+                    "name": "password_confirmation",
+                    "value": "12345678",
+                    "isPath": false
+                }
+            ]
+        },
+        {
+            "_id": "36fca34a-720a-40c1-8157-e615c9beb276",
+            "colId": "cf6dd230-f178-46cc-b41a-ec79ce482fe3",
+            "containerId": "",
+            "name": "login",
+            "url": "http://127.0.0.1:8000/api/login?phone_number=1234567&email=elia@gmail.com&password=12345678&password_confirmation=12345678",
+            "method": "POST",
+            "sortNum": 20000,
+            "created": "2024-11-27T17:27:07.401Z",
+            "modified": "2024-11-29T11:11:51.152Z",
+            "headers": [
+                {
+                    "name": "Accept",
+                    "value": "application/json"
+                }
+            ],
+            "params": [
+                {
+                    "name": "phone_number",
+                    "value": "1234567",
+                    "isPath": false
+                },
+                {
+                    "name": "email",
+                    "value": "elia@gmail.com",
+                    "isPath": false
+                },
+                {
+                    "name": "password",
+                    "value": "12345678",
+                    "isPath": false
+                },
+                {
+                    "name": "password_confirmation",
+                    "value": "12345678",
+                    "isPath": false
+                }
+            ]
+        },
+        {
+            "_id": "f10b7b46-8df9-4742-b845-38c5110a447f",
+            "colId": "cf6dd230-f178-46cc-b41a-ec79ce482fe3",
+            "containerId": "",
+            "name": "logout",
+            "url": "http://127.0.0.1:8000/api/logout",
+            "method": "POST",
+            "sortNum": 30000,
+            "created": "2024-11-27T17:27:18.577Z",
+            "modified": "2024-11-28T13:36:31.690Z",
+            "headers": [],
+            "auth": {
+                "type": "bearer",
+                "bearer": "3|ops0xaVXzwzkm9QceAW8NT9HmLmhRbxxSe8Dy7Wj0b148928"
+            }
+        }
+    ],
+    "ref": "pt8ZNvWBVywwaND2CPJWMzTKIrNmB2h5svYxyLohArQ1HZeF02jTiOl-5GE5pPGdJ17mXbupxKWfOrRb-PJEJw"
+}
