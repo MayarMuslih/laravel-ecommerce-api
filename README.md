@@ -1,166 +1,110 @@
-# Laravel E-Commerce API
+# Laravel E-Commerce & Marketplace API
 
-A RESTful API for an e-commerce marketplace built using **Laravel**.
-The system allows users to create accounts, open their own shops, add products, and purchase items from other stores.
+[![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)](https://laravel.com)
+[![Sanctum](https://img.shields.io/badge/Sanctum-Auth-red?style=for-the-badge)](https://laravel.com/docs/sanctum)
+[![MySQL](https://img.shields.io/badge/MySQL-Database-00758F?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![Postman](https://img.shields.io/badge/Postman-Documented-FF6C37?style=for-the-badge&logo=postman&logoColor=white)](https://www.postman.com/)
 
-This project focuses on backend architecture, API design, authentication, and order management.
-
----
-
-## Features
-
-* User authentication using **Laravel Sanctum**
-* User registration and login
-* User profile management
-* Create and manage shops
-* Add, update, and delete products
-* Browse products from different shops
-* Search for products and shops
-* Order management system
-* Favorites system
-* Wallet balance system for purchases
-* Admin dashboard capabilities
+A modular RESTful API engine for a multi-vendor e-commerce marketplace built using Laravel. The system enables users to establish virtual shops, list inventories, manage favorites, purchase items via integrated digital wallets, and auto-dispatch shipments to registered delivery drivers.
 
 ---
 
-## Tech Stack
+## Architecture & Core Modules
 
-* PHP
-* Laravel
-* Laravel Sanctum
-* MySQL
-* RESTful API
-
----
-
-## User Roles
-
-### User
-
-Users can:
-
-* Register and log in
-* Create their own shop
-* Add and manage products
-* Browse products from other shops
-* Add products to favorites
-* Place orders
-* Pay using wallet balance
-
-### Admin
-
-Admin users can:
-
-* Manage users
-* Delete shops
-* Delete products
-* Monitor the platform
+- **Authentication & RBAC:** Multi-role access control (Admin, User/Owner, Driver) powered by Laravel Sanctum.
+- **Multi-Vendor Management:** Independent shop creation, catalog categorization, and scoped inventory controls.
+- **Order & Wallet Engine:** Automated transaction processing deducting funds directly from customer digital wallets upon order placement.
+- **Logistics Integration:** Dynamic order allocation assigning shipments to active platform drivers.
+- **Automated Testing Suite:** Fully configured Postman collection with dynamic environment tokens and pre/post-request scripts.
 
 ---
 
-## API Structure
+## User Roles & Capabilities
 
-Main API modules include:
-
-* Authentication
-* Shops
-* Products
-* Orders
-* Favorites
-* Wallet / Balance
+| Role | Permissions |
+| :--- | :--- |
+| **Admin** | Platform monitoring, deleting shops/products, and overseeing logistics. |
+| **User (Buyer / Seller)** | Creating shops, managing products, maintaining favorites, and placing orders using wallet balances. |
+| **Driver** | Receiving automated delivery allocations for confirmed customer orders. |
 
 ---
 
-## Authentication
+## API Endpoints Overview
 
-The API uses **Laravel Sanctum** for secure authentication.
+### 1. Authentication & Profile
+- `POST /api/register/user` - Register new customer / vendor
+- `POST /api/register/admin` - Register administrative account
+- `POST /api/login/user` - User login (captures Sanctum token)
+- `POST /api/login/admin` - Admin login
+- `GET /api/profile` - Fetch authenticated user profile
+- `POST /api/logout` - Invalidate current access token
 
-Protected routes require a valid authentication token.
+### 2. Shops
+- `GET /api/shop` - List public stores
+- `GET /api/shop/{id}` - Fetch single store profile
+- `GET /api/shops/search?name={query}` - Filter stores by query
+- `POST /api/shops/store` - Register a new merchant shop
+- `PUT /api/shop/{id}` - Update shop profile
+- `DELETE /api/shop/{id}` - Admin-only shop deletion
 
----
+### 3. Products
+- `GET /api/product` - List all catalog products
+- `GET /api/product/{id}` - Product details
+- `GET /api/products/search?name={query}` - Keyword product search
+- `GET /api/products/productsInShop?shop_id={id}` - Fetch products by shop
+- `POST /api/products/store` - Publish new inventory item
+- `PUT /api/product/{id}` - Update product pricing/stock
+- `DELETE /api/product/{id}` - Remove product listing
 
-## Example API Endpoints
+### 4. Orders & Wallet
+- `POST /api/order` - Place order (wallet deduction + driver assignment)
+- `GET /api/orders` - View order history
+- `GET /api/orders/{id}` - Detailed invoice breakdown
+- `PUT /api/orders/{id}/state` - Transition status (`pending`, `accepted`, `delivered`)
+- `DELETE /api/orders/{id}` - Cancel order
 
-### Authentication
-
-POST /api/register
-POST /api/login
-POST /api/logout
-
-### Shops
-
-GET /api/shops
-POST /api/shops
-GET /api/shops/{id}
-
-### Products
-
-GET /api/products
-POST /api/products
-PUT /api/products/{id}
-DELETE /api/products/{id}
-
-### Orders
-
-POST /api/orders
-GET /api/orders
-GET /api/orders/{id}
-
-### Favorites
-
-POST /api/favorites
-GET /api/favorites
-DELETE /api/favorites/{id}
+### 5. Favorites
+- `GET /api/favorite` - Fetch user wishlists
+- `POST /api/favorites` - Bookmark product
+- `DELETE /api/favorites` - Remove bookmark
 
 ---
 
-## Installation
+## Local Setup & Installation
 
-Clone the repository:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/MayarMuslih/laravel-ecommerce-api.git
+   cd laravel-ecommerce-api
+   ```
 
-```
-git clone https://github.com/MayarMuslih/laravel-ecommerce-api.git
-```
+2. **Install dependencies:**
+   ```bash
+   composer install
+   ```
 
-Install dependencies:
+3. **Configure Environment:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   *Update `DB_DATABASE`, `DB_USERNAME`, and `DB_PASSWORD` in `.env` to match your local MySQL server.*
 
-```
-composer install
-```
+4. **Run Migrations & Seed Data:**
+   ```bash
+   php artisan migrate --seed
+   ```
 
-Copy environment file:
-
-```
-cp .env.example .env
-```
-
-Generate application key:
-
-```
-php artisan key:generate
-```
-
-Run migrations:
-
-```
-php artisan migrate
-```
-
-Start the development server:
-
-```
-php artisan serve
-```
+5. **Start Development Server:**
+   ```bash
+   php artisan serve
+   ```
 
 ---
 
-## Project Goal
+## Postman Collection Setup
 
-This project was developed as part of a backend learning journey to practice building scalable RESTful APIs using Laravel.
-
----
-
-## Author
-
-Developed collaboratively as a backend project.
-My contributions included implementing authentication, product management, order logic, and wallet-based payments.
+An automated testing collection is included in `/postman`:
+1. Import `postman/Laravel_Ecommerce_API.postman_collection.json` into Postman.
+2. Ensure the collection variable `base_url` is set to `[http://127.0.0.1:8000/api](http://127.0.0.1:8000/api)`.
+3. Execute `Login User` or `Login Admin`. The `token` variable will automatically sync for all authorized requests.

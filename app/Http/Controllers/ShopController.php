@@ -55,14 +55,18 @@ class ShopController extends Controller
     }
 
     public function destroy($id)
-    {
-        if (!auth()->user()->hasRole('admin')) {
-            return response()->json(['message' => 'Unauthorized'], 403);
+        {
+            if (!auth()->user()->hasRole('admin')) {
+                return response()->json(['message' => 'Unauthorized'], 403);
+            }
+
+            $shop = Shop::findOrFail($id);
+            $shop->delete();
+
+            return response()->json([
+                'message' => 'Shop deleted successfully'
+            ], 200);
         }
-        $shop = Shop::findOrFail($id);
-        $shop->delete();
-        return response()->json($status = 204);
-    }
 
 
 

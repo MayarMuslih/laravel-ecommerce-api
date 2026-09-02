@@ -1,0 +1,2546 @@
+{
+  "info": {
+    "_postman_id": "1010af7b-b943-4703-abe5-deff5dcd87d6",
+    "name": "Laravel E-Commerce API",
+    "description": "# Laravel E-Commerce & Marketplace API\n\nA comprehensive RESTful API for a multi-vendor e-commerce platform built with Laravel and Laravel Sanctum. The system supports full store lifecycles, role-based operations (Admin, Shop Owner, Customer, Driver), wallet-based transactions, and delivery assignment.\n\n## Key Features\n\n- **Multi-Role RBAC:** Dedicated workflows for Customers, Shop Owners, Drivers, and Platform Admins.\n    \n- **Authentication:** Secure token-based auth using Laravel Sanctum. Tokens are automatically captured and injected into requests via Postman post-response scripts.\n    \n- **Store & Inventory Management:** Shop registration, item cataloging, search filters, and stock tracking.\n    \n- **Wallet & Order Engine:** Automated wallet balance deductions and dynamic driver assignment during order dispatch.\n    \n- **Favorites System:** Bookmarking products for user accounts.\n    \n\n## Getting Started\n\n1. Run local migrations and seeders in your project terminal:  \n    `php artisan migrate:fresh --seed`\n    \n2. Set the `base_url` variable in this collection's variables tab to your local environment (default: `http://127.0.0.1:8000/api`).\n    \n3. Run **Login User** or **Login Admin** in the `1. Auth & Profile` folder.\n    \n4. The `token` collection variable will populate automatically upon a successful login, authorizing all subsequent requests across the collection.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "39977611",
+    "_collection_link": "https://go.postman.co/collection/39977611-1010af7b-b943-4703-abe5-deff5dcd87d6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Auth & Profile",
+      "item": [
+        {
+          "name": "Login Driver",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/register/driver",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register",
+                "driver"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    // استخراج التوكن مع مراعاة النقطتين أو التسميات العادية\r",
+                  "    let token = jsonData[\"token:\"] \r",
+                  "        || jsonData.token \r",
+                  "        || jsonData[\"access_token\"] \r",
+                  "        || (jsonData.data && jsonData.data[\"token:\"]);\r",
+                  "\r",
+                  "    if (token) {\r",
+                  "        pm.collectionVariables.set(\"token\", token);\r",
+                  "        console.log(\"Token saved successfully:\", token);\r",
+                  "    } else {\r",
+                  "        console.warn(\"Could not find token in response:\", jsonData);\r",
+                  "    }\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"phone_number\": \"1234567890\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/login/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login",
+                "user"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login User",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"phone_number\": \"1234567890\",\r\n  \"password\": \"password123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/login/user",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "login",
+                    "user"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 14:33:31 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message:\": \"done successfully\",\n    \"user:\": {\n        \"id\": 2,\n        \"name\": \"Shop Owner\",\n        \"phone_number\": \"1234567890\",\n        \"email\": \"user@example.com\",\n        \"location\": \"Nairobi\",\n        \"role\": \"user\",\n        \"wallet\": 25000,\n        \"image\": \"images/defaults/default_user_img.jpg\",\n        \"email_verified_at\": \"2026-09-02T10:50:35.000000Z\",\n        \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n        \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n    },\n    \"token:\": \"1|xYHuBsfbiv5o6uXhNpTlBH6DjE3GXuCMLKGn9iNx9f31f7ef\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 201) {\r",
+                  "    let jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    // استخراج التوكن مع مراعاة النقطتين أو التسميات العادية\r",
+                  "    let token = jsonData[\"token:\"] \r",
+                  "        || jsonData.token \r",
+                  "        || jsonData[\"access_token\"] \r",
+                  "        || (jsonData.data && jsonData.data[\"token:\"]);\r",
+                  "\r",
+                  "    if (token) {\r",
+                  "        pm.collectionVariables.set(\"token\", token);\r",
+                  "        console.log(\"Token saved successfully:\", token);\r",
+                  "    } else {\r",
+                  "        console.warn(\"Could not find token in response:\", jsonData);\r",
+                  "    }\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"admin@example.com\",\r\n  \"phone_number\": \"0000000000\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/login/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "login",
+                "admin"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login Admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"admin@example.com\",\r\n  \"phone_number\": \"0000000000\",\r\n  \"password\": \"password123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/login/admin",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "login",
+                    "admin"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 14:34:43 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message:\": \"done successfully\",\n    \"user:\": {\n        \"id\": 1,\n        \"name\": \"System Admin\",\n        \"phone_number\": \"0000000000\",\n        \"email\": \"admin@example.com\",\n        \"location\": \"Head Office\",\n        \"role\": \"admin\",\n        \"wallet\": 10000,\n        \"image\": \"images/defaults/default_user_img.jpg\",\n        \"email_verified_at\": \"2026-09-02T10:50:35.000000Z\",\n        \"created_at\": \"2026-09-02T10:50:35.000000Z\",\n        \"updated_at\": \"2026-09-02T10:50:35.000000Z\"\n    },\n    \"token:\": \"2|7YXBCpxq90ma9ugQAqWePrnVaYQTjIGBw71xPdCf049c16d5\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"New driver\",\r\n  \"email\": \"driver@example.com\",\r\n  \"password\": \"password123\",\r\n  \"password_confirmation\": \"password123\",\r\n  \"phone_number\": \"0912345679\",\r\n  \"location\": \"Damascus\",\r\n  \"role\": \"driver\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register/user",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register",
+                "user"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register User",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"New Customer\",\r\n  \"email\": \"customer@example.com\",\r\n  \"password\": \"password123\",\r\n  \"password_confirmation\": \"password123\",\r\n  \"phone_number\": \"0912345678\",\r\n  \"location\": \"Damascus\",\r\n  \"role\": \"user\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/register/user",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "register",
+                    "user"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 14:37:02 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"User registered successfully\",\n    \"user\": {\n        \"name\": \"New Customer\",\n        \"email\": \"customer@example.com\",\n        \"phone_number\": \"0912345678\",\n        \"location\": \"Damascus\",\n        \"role\": \"user\",\n        \"image\": \"images/defaults/default_user_img.jpg\",\n        \"updated_at\": \"2026-09-02T14:37:02.000000Z\",\n        \"created_at\": \"2026-09-02T14:37:02.000000Z\",\n        \"id\": 3\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Profile",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/profile",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 14:55:40 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"User profile retrieved successfully\",\n    \"user\": {\n        \"name\": \"Shop Owner\",\n        \"phone_number\": \"1234567890\",\n        \"email\": \"user@example.com\",\n        \"image\": \"images/defaults/default_user_img.jpg\",\n        \"wallet\": 25000,\n        \"location\": \"Nairobi\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200 || pm.response.code === 204) {\r",
+                  "    // تفريغ قيمة التوكن في متغيرات الكوليكشن\r",
+                  "    pm.collectionVariables.set(\"token\", \"\");\r",
+                  "    console.log(\"Token cleared successfully upon logout.\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "logout"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Logout",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/logout",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "logout"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 14:55:54 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message:\": \"logout successful\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shops",
+      "item": [
+        {
+          "name": "Get All Shops",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/shop",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shop"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Shops",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/shop",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shop"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:05:30 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Urban Cart\",\n        \"address\": \"123 Market Street, Nairobi\",\n        \"owner_id\": 2,\n        \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n        \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Tech Gadgets Store\",\n        \"address\": \"Downtown\",\n        \"owner_id\": 1,\n        \"created_at\": \"2026-09-02T15:04:56.000000Z\",\n        \"updated_at\": \"2026-09-02T15:04:56.000000Z\"\n    },\n    {\n        \"id\": 3,\n        \"name\": \"makoulat al sham\",\n        \"address\": \"Downtown\",\n        \"owner_id\": 1,\n        \"created_at\": \"2026-09-02T15:05:20.000000Z\",\n        \"updated_at\": \"2026-09-02T15:05:20.000000Z\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Shop",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/shop/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shop",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Single Shop",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/shop/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:01:44 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"name\": \"Urban Cart\",\n    \"address\": \"123 Market Street, Nairobi\",\n    \"owner_id\": 2,\n    \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n    \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search Shops",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/shops/search?shop_name=sha",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shops",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "shop_name",
+                  "value": "sha"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Search Shops",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/shops/search?shop_name=sham",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shops",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "shop_name",
+                      "value": "sham"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:21:35 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"shops\": [\n        {\n            \"id\": 3,\n            \"name\": \"makoulat al sham\",\n            \"address\": \"Downtown\",\n            \"owner_id\": 1,\n            \"created_at\": \"2026-09-02T15:05:20.000000Z\",\n            \"updated_at\": \"2026-09-02T15:05:20.000000Z\"\n        }\n    ]\n}"
+            },
+            {
+              "name": "Search Shops",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/shops/search?shop_name=sha",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shops",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "shop_name",
+                      "value": "sha"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:23:53 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"shops\": [\n        {\n            \"id\": 3,\n            \"name\": \"makoulat al sham\",\n            \"address\": \"Downtown\",\n            \"owner_id\": 1,\n            \"created_at\": \"2026-09-02T15:05:20.000000Z\",\n            \"updated_at\": \"2026-09-02T15:05:20.000000Z\"\n        },\n        {\n            \"id\": 4,\n            \"name\": \"sham city center\",\n            \"address\": \"Downtown\",\n            \"owner_id\": 1,\n            \"created_at\": \"2026-09-02T15:23:39.000000Z\",\n            \"updated_at\": \"2026-09-02T15:23:39.000000Z\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Shop",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"sham city center\",\r\n  \"description\": \"The best city center.\",\r\n  \"address\": \"Downtown\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/shops/store",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shops",
+                "store"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Shop",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"makoulat al sham\",\r\n  \"description\": \"The best place for food.\",\r\n  \"address\": \"Downtown\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/shops/store",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shops",
+                    "store"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:05:20 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Shop created successfully!\",\n    \"data\": {\n        \"name\": \"makoulat al sham\",\n        \"address\": \"Downtown\",\n        \"owner_id\": 1,\n        \"updated_at\": \"2026-09-02T15:05:20.000000Z\",\n        \"created_at\": \"2026-09-02T15:05:20.000000Z\",\n        \"id\": 3\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Shop",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Tech Gadgets Store Updated\",\r\n  \"description\": \"Updated store description\",\r\n  \"address\": \"Uptown\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/shop/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shop",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Shop",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Tech Gadgets Store Updated\",\r\n  \"description\": \"Updated store description\",\r\n  \"address\": \"Uptown\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/shop/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:08:59 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 2,\n    \"name\": \"Tech Gadgets Store Updated\",\n    \"address\": \"Uptown\",\n    \"owner_id\": 1,\n    \"created_at\": \"2026-09-02T15:04:56.000000Z\",\n    \"updated_at\": \"2026-09-02T15:08:59.000000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Shop",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/shop/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "shop",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Shop",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/shop/2",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "shop",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:34:07 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Shop deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "Get Single Product",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/product/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Single Product",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/product/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "product",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:38:17 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"name\": \"Classic Tee\",\n    \"category\": \"Fashion\",\n    \"description\": \"Cotton premium t-shirt\",\n    \"price\": 1200,\n    \"image\": \"images/defaults/default_product_img.jpg\",\n    \"shop_id\": 1,\n    \"quantity\": 25,\n    \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n    \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/product",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/product",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "product"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:37:47 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Classic Tee\",\n        \"category\": \"Fashion\",\n        \"description\": \"Cotton premium t-shirt\",\n        \"price\": 1200,\n        \"image\": \"images/defaults/default_product_img.jpg\",\n        \"shop_id\": 1,\n        \"quantity\": 25,\n        \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n        \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"Wireless Earbuds\",\n        \"category\": \"Electronics\",\n        \"description\": \"Noise-canceling bluetooth earbuds\",\n        \"price\": 4500,\n        \"image\": \"images/defaults/default_product_img.jpg\",\n        \"shop_id\": 1,\n        \"quantity\": 18,\n        \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n        \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n    },\n    {\n        \"id\": 3,\n        \"name\": \"Coffee Mug\",\n        \"category\": \"Home\",\n        \"description\": \"Ceramic coffee mug with lid\",\n        \"price\": 800,\n        \"image\": \"images/defaults/default_product_img.jpg\",\n        \"shop_id\": 1,\n        \"quantity\": 40,\n        \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n        \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Search Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/search?product_name=less",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "product_name",
+                  "value": "less"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Search Products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/products/search?product_name=test",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "product_name",
+                      "value": "test"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:42:58 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"No products found.\"\n}"
+            },
+            {
+              "name": "Search Products",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/products/search?product_name=less",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "product_name",
+                      "value": "less"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:44:00 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"products\": [\n        {\n            \"id\": 2,\n            \"name\": \"Wireless Earbuds\",\n            \"category\": \"Electronics\",\n            \"description\": \"Noise-canceling bluetooth earbuds\",\n            \"price\": 4500,\n            \"image\": \"images/defaults/default_product_img.jpg\",\n            \"shop_id\": 1,\n            \"quantity\": 18,\n            \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n            \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Products in Shop",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/productsInShop?shop_id=1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "productsInShop"
+              ],
+              "query": [
+                {
+                  "key": "shop_id",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Products in Shop",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/products/productsInShop?shop_id=1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "productsInShop"
+                  ],
+                  "query": [
+                    {
+                      "key": "shop_id",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:46:11 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"products\": [\n        {\n            \"id\": 1,\n            \"name\": \"Classic Tee\",\n            \"category\": \"Fashion\",\n            \"description\": \"Cotton premium t-shirt\",\n            \"price\": 1200,\n            \"image\": \"images/defaults/default_product_img.jpg\",\n            \"shop_id\": 1,\n            \"quantity\": 25,\n            \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n            \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"Wireless Earbuds\",\n            \"category\": \"Electronics\",\n            \"description\": \"Noise-canceling bluetooth earbuds\",\n            \"price\": 4500,\n            \"image\": \"images/defaults/default_product_img.jpg\",\n            \"shop_id\": 1,\n            \"quantity\": 18,\n            \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n            \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n        },\n        {\n            \"id\": 3,\n            \"name\": \"Coffee Mug\",\n            \"category\": \"Home\",\n            \"description\": \"Ceramic coffee mug with lid\",\n            \"price\": 800,\n            \"image\": \"images/defaults/default_product_img.jpg\",\n            \"shop_id\": 1,\n            \"quantity\": 40,\n            \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n            \"updated_at\": \"2026-09-02T10:50:36.000000Z\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"shop_id\": 4,\r\n  \"name\": \"Wireless Gaming Mouse\",\r\n  \"description\": \"Ergonomic 2.4G wireless mouse with RGB lighting\",\r\n  \"category\": \"tech\",\r\n  \"price\": 35,\r\n  \"quantity\": 20\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/store",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "store"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Product",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"shop_id\": 4,\r\n  \"name\": \"Wireless Gaming Mouse\",\r\n  \"description\": \"Ergonomic 2.4G wireless mouse with RGB lighting\",\r\n  \"category\": \"tech\",\r\n  \"price\": 35,\r\n  \"quantity\": 20\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/store",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "products",
+                    "store"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:51:52 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Product created successfully!\",\n    \"data\": {\n        \"name\": \"Wireless Gaming Mouse\",\n        \"category\": \"tech\",\n        \"description\": \"Ergonomic 2.4G wireless mouse with RGB lighting\",\n        \"price\": 35,\n        \"shop_id\": 4,\n        \"quantity\": 20,\n        \"image\": \"images/defaults/default_product_img.jpg\",\n        \"updated_at\": \"2026-09-02T15:51:52.000000Z\",\n        \"created_at\": \"2026-09-02T15:51:52.000000Z\",\n        \"id\": 4\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"Wireless Gaming Mouse V2\",\r\n  \"description\": \"Updated high-precision sensor\",\r\n  \"category\": \"food\",\r\n  \"price\": 34,\r\n  \"quantity\": 15\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/product/4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Product",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"Wireless Gaming Mouse V2\",\r\n  \"description\": \"Updated high-precision sensor\",\r\n  \"category\": \"food\",\r\n  \"price\": 34,\r\n  \"quantity\": 15\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/product/4",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "product",
+                    "4"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 15:58:21 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 4,\n    \"name\": \"Wireless Gaming Mouse V2\",\n    \"category\": \"food\",\n    \"description\": \"Updated high-precision sensor\",\n    \"price\": 34,\n    \"image\": \"images/defaults/default_product_img.jpg\",\n    \"shop_id\": 4,\n    \"quantity\": 20,\n    \"created_at\": \"2026-09-02T15:51:52.000000Z\",\n    \"updated_at\": \"2026-09-02T15:58:21.000000Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/product/4",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "product",
+                "4"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Product",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/product/4",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "product",
+                    "4"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:03:03 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Product deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        {
+          "name": "Create Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"products\": [\r\n    {\r\n      \"product_id\": 1,\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/order",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "order"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Order",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"products\": [\r\n    {\r\n      \"product_id\": 1,\r\n      \"quantity\": 2\r\n    }\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/order",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "order"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:34:17 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Order created successfully!\",\n    \"data\": {\n        \"order\": {\n            \"user_id\": 4,\n            \"driver_id\": 4,\n            \"status\": \"in-transit\",\n            \"updated_at\": \"2026-09-02T16:34:17.000000Z\",\n            \"created_at\": \"2026-09-02T16:34:17.000000Z\",\n            \"id\": 1\n        },\n        \"driver\": {\n            \"id\": 4,\n            \"name\": \"New driver\",\n            \"phone_number\": \"0912345679\",\n            \"email\": \"driver@example.com\",\n            \"location\": \"Damascus\",\n            \"role\": \"driver\",\n            \"wallet\": 7600,\n            \"image\": \"images/defaults/default_user_img.jpg\",\n            \"email_verified_at\": null,\n            \"created_at\": \"2026-09-02T16:30:37.000000Z\",\n            \"updated_at\": \"2026-09-02T16:34:17.000000Z\"\n        },\n        \"products\": [\n            {\n                \"product_id\": 1,\n                \"quantity\": 2\n            }\n        ],\n        \"remaining_wallet\": 7600\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get User Orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get User Orders",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/orders",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:34:28 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Orders retrieved successfully!\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"user_id\": 4,\n            \"status\": \"in-transit\",\n            \"driver_id\": 4,\n            \"created_at\": \"2026-09-02T16:34:17.000000Z\",\n            \"updated_at\": \"2026-09-02T16:34:17.000000Z\",\n            \"products\": [\n                {\n                    \"id\": 1,\n                    \"name\": \"Classic Tee\",\n                    \"category\": \"Fashion\",\n                    \"description\": \"Cotton premium t-shirt\",\n                    \"price\": 1200,\n                    \"image\": \"images/defaults/default_product_img.jpg\",\n                    \"shop_id\": 1,\n                    \"quantity\": 23,\n                    \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n                    \"updated_at\": \"2026-09-02T16:34:17.000000Z\",\n                    \"pivot\": {\n                        \"order_id\": 1,\n                        \"product_id\": 1,\n                        \"quantity\": 2,\n                        \"created_at\": \"2026-09-02T16:34:17.000000Z\",\n                        \"updated_at\": \"2026-09-02T16:34:17.000000Z\"\n                    }\n                }\n            ]\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Order",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Single Order",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/orders/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:34:40 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Order details retrieved successfully!\",\n    \"data\": {\n        \"id\": 1,\n        \"user_id\": 4,\n        \"status\": \"in-transit\",\n        \"driver_id\": 4,\n        \"created_at\": \"2026-09-02T16:34:17.000000Z\",\n        \"updated_at\": \"2026-09-02T16:34:17.000000Z\",\n        \"products\": [\n            {\n                \"id\": 1,\n                \"name\": \"Classic Tee\",\n                \"category\": \"Fashion\",\n                \"description\": \"Cotton premium t-shirt\",\n                \"price\": 1200,\n                \"image\": \"images/defaults/default_product_img.jpg\",\n                \"shop_id\": 1,\n                \"quantity\": 23,\n                \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n                \"updated_at\": \"2026-09-02T16:34:17.000000Z\",\n                \"pivot\": {\n                    \"order_id\": 1,\n                    \"product_id\": 1,\n                    \"quantity\": 2,\n                    \"created_at\": \"2026-09-02T16:34:17.000000Z\",\n                    \"updated_at\": \"2026-09-02T16:34:17.000000Z\"\n                }\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Order State",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"state\": \"accepted\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/orders/1/state",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1",
+                "state"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Order State",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"status\": \"delivered\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/orders/1/state",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "1",
+                    "state"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:36:03 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Order status updated successfully!\",\n    \"order\": {\n        \"id\": 1,\n        \"user_id\": 4,\n        \"status\": \"delivered\",\n        \"driver_id\": 4,\n        \"created_at\": \"2026-09-02T16:34:17.000000Z\",\n        \"updated_at\": \"2026-09-02T16:36:03.000000Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Order",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/orders/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Order",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/orders/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:36:24 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Order canceled successfully!\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Favorites",
+      "item": [
+        {
+          "name": "Get Favorites",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/favorite",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "favorite"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Favorites",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/favorite",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "favorite"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:17:10 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Favorites retrieved successfully!\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"name\": \"Classic Tee\",\n            \"category\": \"Fashion\",\n            \"description\": \"Cotton premium t-shirt\",\n            \"price\": 1200,\n            \"image\": \"images/defaults/default_product_img.jpg\",\n            \"shop_id\": 1,\n            \"quantity\": 25,\n            \"created_at\": \"2026-09-02T10:50:36.000000Z\",\n            \"updated_at\": \"2026-09-02T10:50:36.000000Z\",\n            \"pivot\": {\n                \"user_id\": 1,\n                \"product_id\": 1\n            }\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add to Favorites",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"product_id\": 2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/favorites",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "favorites"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Add to Favorites",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"product_id\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/favorites",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "favorites"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:17:43 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Product added to favorites successfully!\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Remove from Favorites",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"product_id\": 1\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/favorites",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "favorites"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Remove from Favorites",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"product_id\": 1\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/favorites",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "favorites"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "127.0.0.1:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.30"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 02 Sep 2026 16:20:19 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Product removed from favorites successfully!\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}

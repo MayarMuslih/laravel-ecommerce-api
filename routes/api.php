@@ -31,6 +31,7 @@ Route::put('edit_profile/{user}', [UserController::class, 'edit'])->middleware('
 route::apiResource('shop', ShopController::class);
 Route::post('/shops/store', [ShopController::class, 'store'])->middleware('auth:sanctum');
 Route::get('/shops/search', [ShopController::class, 'search']);
+Route::apiResource('shop', ShopController::class)->middleware('auth:sanctum');
 
 
 // Product
@@ -38,6 +39,7 @@ Route::apiResource('product', ProductController::class);
 Route::get('/products/search', [ProductController::class, 'search']);
 Route::post('/products/store', [ProductController::class, 'store'])->middleware('auth:sanctum');
 Route::get('/products/productsInShop', [ProductController::class, 'productsInShop']);
+Route::apiResource('product', ProductController::class)->middleware('auth:sanctum');
 
 
 // Order

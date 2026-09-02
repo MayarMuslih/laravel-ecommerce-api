@@ -70,9 +70,13 @@ class ProductController extends Controller
         if (!auth()->user()->hasRole('admin')) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
+
         $product = product::findOrFail($id);
         $product->delete();
-        return response()->json($status = 204);
+
+        return response()->json([
+            'message' => 'Product deleted successfully'
+        ], 200);
     }
 
 
